@@ -39,18 +39,23 @@ sisyphus and hephaestus are the two entry points that do not need a pre-existing
 Copy or symlink the skill folders into the harness's skills directory.
 
 ```bash
-# oh-my-pi / pi
-ln -s "$PWD/skills/"* ~/.omp/skills/
+# user-scoped, the Agent Skills standard directory
+mkdir -p ~/.agents/skills && ln -s "$PWD"/skills/* ~/.agents/skills/
+
+# pi and oh-my-pi
+mkdir -p ~/.pi/agent/skills && ln -s "$PWD"/skills/* ~/.pi/agent/skills/
 
 # Claude Code
-ln -s "$PWD/skills/"* ~/.claude/skills/
+mkdir -p ~/.claude/skills && ln -s "$PWD"/skills/* ~/.claude/skills/
 
 # OpenCode
-ln -s "$PWD/skills/"* ~/.config/opencode/skills/
+mkdir -p ~/.config/opencode/skills && ln -s "$PWD"/skills/* ~/.config/opencode/skills/
 
-# project-scoped, any harness that reads .agents/skills
+# project-scoped
 mkdir -p .agents/skills && ln -s "$(pwd)"/skills/* .agents/skills/
 ```
+
+Each harness reads its own directory. A project can also keep `.omp/skills`, `.pi/skills` or `.opencode/skills` next to `.agents/skills`, all pointing at the same folders.
 
 Skills are also readable straight from this repo: point the harness at `skills/<name>/SKILL.md`.
 
