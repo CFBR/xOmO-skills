@@ -1,6 +1,6 @@
 # xOmO-skills
 
-The eleven built-in agents of [oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent), packaged as portable agent skills.
+The eleven built-in agents of [oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent), architected by Kim Q, packaged as portable agent skills.
 
 Each folder under `skills/` is one agent reduced to a `SKILL.md`: its role, when to use it, its operating loop, its output contract, and its guardrails. No runtime, no dependencies, no code. Install the ones you want.
 
@@ -66,8 +66,10 @@ use metis, then prometheus: plan the auth rewrite
 
 Skills address each other by role, not by product. `task()` means the harness subagent spawn, `todowrite` its todo tool, `lsp_diagnostics` its language-server diagnostics. Where a harness lacks a capability, the skill says to use the closest equivalent and name it.
 
-## Provenance and license
+## Credit, provenance and license
 
-Derived from the agent definitions under `packages/omo-opencode/src/agents/` and `packages/prompts-core/prompts/` in oh-my-openagent. Model-specific prompt variants are collapsed into one portable skill per agent; the orchestration doctrine is kept, model tuning is not.
+The OmO suite, and the design of every agent these skills are extracted from, was architected by Kim Q at [oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent). This repository only repackages those designs as portable skills.
+
+The skill text is derived from the agent definitions under `packages/omo-opencode/src/agents/` and `packages/prompts-core/prompts/` in that project. Model-specific prompt variants are collapsed into one portable skill per agent; the orchestration doctrine is kept, model tuning is not.
 
 Upstream license: SUL-1.0. See [LICENSE.md](LICENSE.md).
